@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: cloth-api
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "./start.sh"
+    healthCheckPath: "/health"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cloth-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: 30
+      - key: ENVIRONMENT
+        value: production
+
+databases:
+  - name: cloth-db
+    databaseName: cloth
+    user: cloth_user
